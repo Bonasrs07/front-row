@@ -1,0 +1,8 @@
+// The page and the public address. The room is a Worker of its own (worker/wrangler.jsonc).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "front-row",
+  "compatibility_date": "2026-12-17",
+  "pages_build_output_dir": "./dist",
+  "services": [{ "binding": "ROOM_WORKER", "service": "front-row-room" }]
+}

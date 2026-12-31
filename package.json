@@ -1,0 +1,40 @@
+{
+  "name": "front-row",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: a live viewer ranking that stays the same on every open screen",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "npm install && npm run build && npm run serve",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "deploy": "npm run build && wrangler deploy -c worker/wrangler.jsonc && wrangler pages deploy --branch main",
+    "serve": "wrangler pages dev -c wrangler.jsonc -c worker/wrangler.jsonc --port 8789"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@fontsource/league-gothic": "^6.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
