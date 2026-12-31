@@ -1,0 +1,12 @@
+// The Worker with the room. It has no public address: Pages (../wrangler.jsonc) reaches it through a service binding.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "front-row-room",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
+}
